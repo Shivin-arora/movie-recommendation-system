@@ -1,19 +1,28 @@
-
 from fastapi import FastAPI,HTTPException,Body
 import pandas as pd
 import pickle
 from sklearn.metrics.pairwise import cosine_similarity
+from huggingface_hub import hf_hub_download
+import pandas as pd
+import pickle
+
+repo_id = "shivinarora/movie-recommendation-model"
+
+df_path = hf_hub_download(repo_id=repo_id, filename="df.pkl")
+indices_path = hf_hub_download(repo_id=repo_id, filename="indices.pkl")
+tfidf_path = hf_hub_download(repo_id=repo_id, filename="tfidf_matrix.pkl")
 
 app=FastAPI()
 
 #reading the model files 
-df=pd.read_pickle("model/df.pkl")
+df = pd.read_pickle(df_path)
 
-with open("model/indices.pkl","rb") as f:
-    indices=pickle.load(f)
+with open(indices_path, "rb") as f:
+    indices = pickle.load(f)
 
-with open("model/tfidf_matrix.pkl","rb") as f:
-    tfidf_matrix=pickle.load(f)
+with open(tfidf_path, "rb") as f:
+    tfidf_matrix = pickle.load(f)
+
 
 
 #function to get the recommendations based on the movie title
