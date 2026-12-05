@@ -6,7 +6,7 @@ import pandas as pd
 st.title("🎬 Movie Recommendation System")
 
 # Get all movies from FastAPI
-response = requests.get("http://127.0.0.1:8000/movies")
+response = requests.get("https://movie-recommendation-api-bm1w.onrender.com/movies")
 
 movies = response.json()
 
@@ -30,7 +30,7 @@ if selected.selection.rows:
 
     # Get recommendations from FastAPI
     response = requests.post(
-        "http://127.0.0.1:8000/recommend",
+        "https://movie-recommendation-api-bm1w.onrender.com/recommend",
         json=movie
     )
 
